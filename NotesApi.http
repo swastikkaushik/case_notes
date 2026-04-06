@@ -1,0 +1,59 @@
+@NotesApi_HostAddress = http://localhost:5256
+
+### Register (returns JWT + Location: .../api/auth/me)
+POST {{NotesApi_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "Password1!"
+}
+
+### Login
+POST {{NotesApi_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "Password1!"
+}
+
+### Me (paste Bearer token)
+GET {{NotesApi_HostAddress}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### List my notes
+GET {{NotesApi_HostAddress}}/api/notes
+Authorization: Bearer {{token}}
+
+### Create note
+POST {{NotesApi_HostAddress}}/api/notes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "First note",
+  "content": "Hello SQL Server + JWT"
+}
+
+### Get note by id
+GET {{NotesApi_HostAddress}}/api/notes/1
+Authorization: Bearer {{token}}
+
+### Update note
+PUT {{NotesApi_HostAddress}}/api/notes/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Updated",
+  "content": "New body"
+}
+
+### Delete note
+DELETE {{NotesApi_HostAddress}}/api/notes/1
+Authorization: Bearer {{token}}
+
+### Admin: all notes (user must have Role = Admin in DB)
+GET {{NotesApi_HostAddress}}/api/notes/admin/all
+Authorization: Bearer {{adminToken}}
